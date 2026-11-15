@@ -1,0 +1,54 @@
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+!.env.sample
+.codex/
+.gemini/
+.ssh/
+.aws/
+.config/gh/
+secrets/
+credentials.json
+credentials.*.json
+auth.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Temporary files, logs, and editor state
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS metadata and caches
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Dependencies and generated output
+node_modules/
+.venv/
+venv/
+dist/
+build/
+coverage/
