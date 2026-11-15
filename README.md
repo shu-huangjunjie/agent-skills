@@ -16,6 +16,8 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 .
 ├── .gitignore
 ├── README.md
+├── sync-skills.cmd                 # 双击同步 / Double-click to sync
+├── Sync-Skills.ps1                 # 检查、提交、推送 / Check, commit, push
 └── codex-cli/
     ├── SKILL.md                    # 技能入口 / Agent instructions
     ├── README.md                   # 技能说明 / Skill guide
@@ -77,3 +79,27 @@ bash ~/.gemini/config/skills/codex-cli/scripts/invoke_codex.sh --mode doctor
 Windows 支持 `Doctor`、`Exec`、`Illustrate`、`Review`、`Interactive`；Bash 支持 `doctor`、`exec`、`illustrate`、`review`，需要 Bash 4 或更新版本。绘图任务还需在目标环境中准备相应的 Python 库（如 Pillow、matplotlib、numpy）。详细参数和示例见 [技能说明](./codex-cli/SKILL.md)。
 
 Windows modes: `Doctor`, `Exec`, `Illustrate`, `Review`, and `Interactive`. Bash modes: `doctor`, `exec`, `illustrate`, and `review`, requiring Bash 4 or newer. Figure generation also needs the relevant Python libraries (such as Pillow, matplotlib, and numpy) in the target environment. See the [skill instructions](./codex-cli/SKILL.md) for parameters and examples.
+
+## 一键同步到 GitHub / One-click GitHub sync
+
+修改或新增技能后，双击根目录的 **`sync-skills.cmd`**。脚本会获取远程状态，检查将提交的所有文件及尚未推送的每个提交快照，自动生成带时间的提交说明，然后推送到本仓库的 `main`。新增、修改和删除都会同步；没有文件变化时仍会重试推送已有的本地提交。
+
+After editing or adding skills, double-click **`sync-skills.cmd`** in the repository root. It fetches the remote state, scans all proposed files and every unpushed commit snapshot, commits changes with a timestamp, and pushes to this repository's `main`. Additions, edits, and deletions are included; pending commits are retried even when no files changed.
+
+也可以在仓库根目录通过 PowerShell 执行 / Alternatively, run from the repository root in PowerShell:
+
+```powershell
+# 仅检查：不联网、不提交、不推送、不改变暂存区 / Offline check only; preserve staging
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Sync-Skills.ps1 -CheckOnly
+
+# 自定义提交说明并同步 / Sync with a custom commit message
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Sync-Skills.ps1 -Message "Update codex-cli documentation"
+```
+
+脚本会检查文件内容和提交说明，阻止常见密钥、凭证字面量、私人路径、敏感文件名，以及无法自动审查的二进制文件、非 UTF-8 文件、超过 5 MB 的文件、符号链接和子模块；错误只显示文件位置与类别，不输出匹配到的秘密。通用 Windows 系统字体路径和明确的文档占位符允许通过。规则检查无法保证发现所有秘密，上传前仍应审阅变更。
+
+The script scans file contents and commit messages. It blocks common secrets, literal credentials, private paths, sensitive filenames, and files it cannot automatically review: binary/non-UTF-8 files, files over 5 MB, symlinks, and submodules. Findings report locations and categories without printing matched secrets. Generic Windows font paths and explicit documentation placeholders are allowed. Pattern checks cannot guarantee detection of every secret; review your changes before publishing.
+
+需要 Git 和 GitHub 推送权限。凭证由 Git Credential Manager 管理，脚本不保存密钥；需要时会触发正常登录。远程分支领先、存在冲突或正在合并时会停止，不自动合并、不强制推送。初次检查失败不会改动原暂存区；提交后的复查或推送失败会保留本地提交，处理问题后重新运行即可。`-CheckOnly` 使用本地已有的远程分支记录，正常同步会先获取最新状态。
+
+Git and GitHub push access are required. Git Credential Manager handles authentication; the script stores no keys and may trigger normal sign-in. It stops if remote changes need reconciliation, conflicts exist, or a merge/rebase is in progress; it never automatically merges or force-pushes. Initial failed checks preserve the original staging area. Failed post-commit checks or pushes retain local commits for review and retry. `-CheckOnly` uses existing local remote-tracking information; normal sync fetches first.
