@@ -36,6 +36,40 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
         └── figure-guidelines.md    # 绘图规范 / Figure guidelines
 ```
 
+## antigravity-cli
+
+### 在新电脑上安装 / Install on a new computer
+
+**准备 Windows 环境。** 在新电脑上打开 Codex，安装 PowerShell 7 和 Google Antigravity CLI。打开一个新终端，运行 `pwsh --version` 确认版本，再运行 `agy`，按提示登录你要使用的 Google 账号。[PowerShell 7 安装指南](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows) · [Antigravity CLI 安装与登录指南](https://antigravity.google/docs/getting-started?tab=cli)
+
+**安装技能。** 把下面这行发到新电脑上的 **Codex 对话框**。安装器会一起下载技能说明和 Windows 调用脚本。
+
+```text
+$skill-installer 请从 https://github.com/shu-huangjunjie/agent-skills/tree/main/antigravity-cli 安装 antigravity-cli 到我的个人技能目录。
+```
+
+也可以下载仓库 ZIP，解压后把整个 `antigravity-cli` 文件夹复制到 `%USERPROFILE%\.codex\skills\`。如果设置了 `CODEX_HOME`，复制到该目录下的 `skills\`。安装后，`antigravity-cli\` 里应同时有 `SKILL.md` 和 `scripts\Invoke-Antigravity.ps1`。
+
+On Windows, install PowerShell 7 and Antigravity CLI, then launch `agy` and sign in. Send the installer prompt above in Codex, or copy the entire skill folder into your personal Codex skills directory.
+
+### 在 Codex 中使用 / Use in Codex
+
+安装后，在 Codex 中打开目标项目。第一次可以先查看模型列表。Codex 会先请你核对 CLI 当前登录的账号，确认后列出模型名称和 ID。
+
+```text
+$antigravity-cli 帮我查看当前账号可用的模型列表。
+```
+
+要做前端改动时，直接描述你希望看到的效果。例如：
+
+```text
+$antigravity-cli 请调整当前项目的登录页，让表单在手机窄屏上完整显示，并验证修改后的布局。
+```
+
+每个新任务先确认 CLI 账号，需要调用模型时再从列表中选一个。选定的模型生成改动，Codex 审核补丁、应用到项目并验证效果。若想自己在终端操作，可以说「用 `$antigravity-cli` 在当前项目打开交互终端」。
+
+Open the target project in Codex and ask `$antigravity-cli` to list models, change the frontend, or open an interactive terminal. Confirm the CLI account first. For frontend work, choose a model when prompted. That model produces the patch, and Codex reviews, applies, and tests it.
+
 ## 在新电脑上安装和使用 ultra-subagent-model / Set up on a new computer
 
 ### 安装 / Install
