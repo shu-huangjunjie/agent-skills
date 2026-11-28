@@ -13,7 +13,7 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 | 技能 / Skill | 功能 / Description |
 | --- | --- |
 | [antigravity-cli](./codex/antigravity-cli/SKILL.md) | 从 Codex 调用 Antigravity CLI，确认账号和模型后执行前端任务。附带的 Windows 脚本需要 PowerShell 7 和 `agy.exe`。 / Run frontend tasks from Codex with Antigravity CLI after confirming the account and model. The Windows helper requires PowerShell 7 and `agy.exe`. |
-| [codex-ultra-subagent-model](./codex/codex-ultra-subagent-model/SKILL.md) | 在新的 Ultra 任务开始时选择子代理的模型与推理强度，同一任务只问一次。 / Choose the subagent model and reasoning effort once per Ultra task in Codex. |
+| [codex-ultra-subagent-model](./codex/codex-ultra-subagent-model/SKILL.md) | 用户提出子代理分工或开始新的 Ultra 任务时，确认本次子代理的模型和推理强度。 / Choose the subagent model and reasoning effort when requesting delegation or starting an Ultra task. |
 
 ### Google Antigravity
 
@@ -104,13 +104,15 @@ For a manual install, download the linked file and save it at the path for your 
 
 安装后，在新的 Codex 对话中试试下面这段对话。也可以在任务开头加上 `$codex-ultra-subagent-model` 来显式调用技能。
 
-> **你：** 用 Ultra 审查这个项目的最新改动。  
-> **Codex：** 这次任务的子代理用哪个模型？  
-> **你：** 这次用 Astra Max。
+> **你**　我等会儿发任务，让多个子代理并行做。
+>
+> **Codex**　这次子代理用哪个模型、哪档推理强度？
+>
+> **你**　这次用 Astra Max。
 
-如果当前环境支持，`Astra Max` 会为本次任务中新建的子代理选择 GPT-6.2 Astra 和 `max` 推理强度。你也可以回答“跟随主代理”或“这次不用子代理”。开始下一个 Ultra 任务时会重新询问。
+你随后发来的任务会沿用这次选择。如果当前环境支持，`Astra Max` 对应 GPT-6.2 Astra 和 `max` 推理强度。也可以选“跟随主代理”或“这次不用子代理”。开始新的 Ultra 任务时同样会询问。
 
-In a new Codex chat, try “Use Ultra to review the latest changes in this project.” When prompted, choose Astra Max, inherit the parent model, or skip subagents. Your choice applies to this task. You can also invoke the skill explicitly with `$codex-ultra-subagent-model`.
+Try “I will send the task next. Have several subagents work on it in parallel.” Codex asks for the model and reasoning effort immediately and uses your choice when the task arrives. Starting a new Ultra task or invoking `$codex-ultra-subagent-model` also prompts for a choice.
 
 ## 安装到 Google Antigravity / Install in Google Antigravity
 
