@@ -9,6 +9,7 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 | 技能 / Skill | 功能 / Description |
 | --- | --- |
 | [codex-cli](./codex-cli/SKILL.md) | 从 Google Antigravity 等 Agent 工作流调用本地 OpenAI Codex CLI，完成科学与技术绘图、Python 脚本任务、非交互任务、代码审查和环境检查；Windows 脚本另支持交互终端。 / Invoke local OpenAI Codex CLI from Google Antigravity or other agent workflows for scientific figures, Python scripting, headless tasks, code review, and environment checks; the Windows wrapper also supports interactive terminals. |
+| [ultra-subagent-model](./ultra-subagent-model/SKILL.md) | 在新的 Ultra 任务开始时选择子代理的模型与推理强度，同一任务只问一次。 / Choose the subagent model and reasoning effort once per Ultra task in Codex. |
 
 ## 目录结构 / Directory structure
 
@@ -18,6 +19,8 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 ├── README.md
 ├── sync-skills.cmd                 # 双击同步 / Double-click to sync
 ├── Sync-Skills.ps1                 # 检查、提交、推送 / Check, commit, push
+├── ultra-subagent-model/
+│   └── SKILL.md                    # 子代理模型选择 / Subagent model selection
 └── codex-cli/
     ├── SKILL.md                    # 技能入口 / Agent instructions
     ├── README.md                   # 技能说明 / Skill guide
@@ -27,6 +30,37 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
     └── references/
         └── figure-guidelines.md    # 绘图规范 / Figure guidelines
 ```
+
+## 在新电脑上安装和使用 ultra-subagent-model / Set up on a new computer
+
+### 安装 / Install
+
+在新电脑上打开 Codex，把下面这行发到对话框。 / Open Codex on the new computer and send this prompt.
+
+```text
+$skill-installer 请从 https://github.com/shu-huangjunjie/agent-skills/tree/main/ultra-subagent-model 安装 ultra-subagent-model 到我的个人技能目录。
+```
+
+也可以手动安装。下载 [SKILL.md](https://raw.githubusercontent.com/shu-huangjunjie/agent-skills/main/ultra-subagent-model/SKILL.md)，在个人技能目录下创建 `ultra-subagent-model` 文件夹，把文件保存到下表所示位置。若设置了 `CODEX_HOME`，请使用该目录下的 `skills/ultra-subagent-model/SKILL.md`。
+
+For a manual install, download the linked file and save it at the path for your system. If you set `CODEX_HOME`, use the `skills/ultra-subagent-model/` folder inside it.
+
+| 系统 / System | 默认文件位置 / Default file location |
+| --- | --- |
+| Windows | `%USERPROFILE%\.codex\skills\ultra-subagent-model\SKILL.md` |
+| macOS / Linux | `~/.codex/skills/ultra-subagent-model/SKILL.md` |
+
+### 使用 / Use
+
+安装后，在新的 Codex 对话中试试下面这段对话。也可以在任务开头加上 `$ultra-subagent-model` 来显式调用技能。
+
+> **你：** 用 Ultra 审查这个项目的最新改动。  
+> **Codex：** 这次任务的子代理用哪个模型？  
+> **你：** 这次用 Astra Max。
+
+如果当前环境支持，`Astra Max` 会为本次任务中新建的子代理选择 GPT-6.2 Astra 和 `max` 推理强度。你也可以回答“跟随主代理”或“这次不用子代理”。开始下一个 Ultra 任务时会重新询问。
+
+In a new Codex chat, try “Use Ultra to review the latest changes in this project.” When prompted, choose Astra Max, inherit the parent model, or skip subagents. Your choice applies to this task. You can also invoke the skill explicitly with `$ultra-subagent-model`.
 
 ## 安装到 Google Antigravity / Install in Google Antigravity
 
