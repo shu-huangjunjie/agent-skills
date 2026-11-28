@@ -5,6 +5,27 @@ description: 用于 Codex 的网页或应用前端实现、布局与样式修改
 
 # Antigravity CLI
 
+## 在聊天里选择账号和模型
+
+需要用户选择时，使用当前的 `visualize:visualize` 和随包的 [show_choices.py](scripts/show_choices.py)。将本阶段选项写入本次任务的 UTF-8 JSON，再运行 `python <skill_dir>/scripts/show_choices.py --config <options.json> --out <本聊天可视化目录>/agy-account.html`。模型阶段使用新的 `agy-model.html`。按 visualize 的引用方式在聊天里显示表单。每个阶段从上到下排列，一次提交；同一轮只显示一个入口。表单仅回传选择，收到本任务的确认回复后再推进。
+
+- **账号。** 先完成下文的只读查询。将下面的“当前账号”占位值替换成查到的标识。账号不明确时用必填文本框请用户核对当前账号。用户选择换号时使用正常登录流程，切换后核对实际账号。
+- **模型。** 确认账号后，读取当前 CLI 的模型列表。配置使用同样的 `title/action/reply/fields` 格式，依次放只读的 `account` 和可选择的 `model`。模型的 `choices` 每项为 `[实际模型ID, "显示名 · 实际模型ID"]`；按本次账号的已知可用性和用户指定值生成。提交时保留精确 ID，并核对回复中的账号仍在使用。只要求列模型时，查询后直接展示列表。
+- 本任务已明确给定的选项按下文核对、沿用。视觉表单不可用时，一条消息列出当前阶段的全部待选项，接受一行回复。
+
+```json
+{
+  "title": "Antigravity CLI 账号",
+  "action": "确认账号选择",
+  "reply": "本次 Antigravity CLI 账号选择",
+  "fields": [
+    {"key":"account","label":"当前账号","value":"<当前账号>","fixed":true},
+    {"key":"decision","label":"使用账号","choices":[["current","使用当前账号"],["switch","切换账号"]]},
+    {"key":"target","label":"目标账号","optional":true,"placeholder":"可填写目标邮箱或昵称","when":{"decision":["switch"]}}
+  ]
+}
+```
+
 ## 调用前先查询当前账号并确认是否继续
 
 1. 每次新任务决定使用本技能时，先通过 CLI 提供的只读账号信息、认证状态或 CLI 当前登录界面，查询它实际使用的 Antigravity/Google 账号。确认前允许进行识别当前账号所需的只读操作，但不得提交模型请求、运行最小测试或自动切换账号。

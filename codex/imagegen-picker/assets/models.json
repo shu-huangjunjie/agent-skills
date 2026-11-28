@@ -1,0 +1,20 @@
+{
+  "models": {
+    "gpt-image-2.6-flare": {"family": "extended", "label": "2.6 Flare · 快速"},
+    "gpt-image-2.6-sunburst": {"family": "extended", "label": "2.6 Sunburst · 精细"},
+    "gpt-image-2.5-flare": {"family": "qualityPlus", "label": "2.5 Flare"},
+    "gpt-image-2.5-sunburst": {"family": "qualityPlus", "label": "2.5 Sunburst"},
+    "gpt-image-2.5-flare-2026-09-08": {"family": "qualityPlus"},
+    "gpt-image-2.5-sunburst-2026-09-08": {"family": "qualityPlus"},
+    "gpt-image-2": {"family": "flexible", "label": "GPT Image 2"},
+    "gpt-image-2-2026-04-21": {"family": "flexible"},
+    "gpt-image-1.5": {"family": "classic", "label": "GPT Image 1.5"},
+    "gpt-image-1-mini": {"family": "classic", "label": "GPT Image 1 Mini"}
+  },
+  "families": {
+    "extended": {"quality": ["low","medium","high","xhigh","max","auto"], "complexity": true, "transparency": "supported"},
+    "qualityPlus": {"quality": ["low","medium","high","xhigh","max","auto"], "complexity": false, "transparency": "supported"},
+    "flexible": {"quality": ["low","medium","high","auto"], "complexity": false, "transparency": "preview"},
+    "classic": {"quality": ["low","medium","high","auto"], "complexity": false, "transparency": "supported", "sizes": ["1024x1024","1536x1024","1024x1536"]}
+  }
+}

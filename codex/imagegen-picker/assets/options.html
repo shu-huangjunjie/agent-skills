@@ -1,0 +1,476 @@
+<section id="__PICKER_ID__" aria-labelledby="__PICKER_ID__-title" lang="zh-CN">
+  <style>
+    #__PICKER_ID__ .ig-form { display: grid; gap: calc(var(--font-size-base) * .55); }
+    #__PICKER_ID__ .ig-row { display: grid; grid-template-columns: minmax(6em, .37fr) minmax(0, 1fr); align-items: center; gap: calc(var(--font-size-base) * .5); }
+    #__PICKER_ID__ .ig-main { grid-column: 2; min-width: 0; }
+    #__PICKER_ID__ .ig-preset { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--font-size-base) * .5); }
+    #__PICKER_ID__ .ig-detail { margin-block-start: calc(var(--font-size-base) * .25); }
+    #__PICKER_ID__ .ig-actions { margin-block-start: calc(var(--font-size-base) * .3); }
+    #__PICKER_ID__ .ig-title { overflow-wrap: anywhere; }
+    #__PICKER_ID__ [data-prompt-note] { display: block; }
+    #__PICKER_ID__ [hidden] { display: none !important; }
+    @media (max-width: 400px) {
+      #__PICKER_ID__ .ig-row { grid-template-columns: 5em minmax(0, 1fr); }
+      #__PICKER_ID__ .ig-preset { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+      #__PICKER_ID__ .ig-preset select { justify-self: stretch; }
+    }
+  </style>
+  <form class="ig-form" aria-label="生图参数" novalidate>
+    <h3 class="ig-title" id="__PICKER_ID__-title">生图参数</h3>
+    <div class="ig-row">
+      <label class="form-label" for="__PICKER_ID__-channel">生图方式</label>
+      <select class="form-select" id="__PICKER_ID__-channel" name="channel">
+        <option value="builtin">Codex 内置生图</option><option value="api">OpenAI 官方 API</option>
+      </select>
+    </div>
+    <div class="ig-row">
+      <label class="form-label" for="__PICKER_ID__-preset">整套预设</label>
+      <div class="ig-preset">
+        <select class="form-select" id="__PICKER_ID__-preset" name="preset">
+          <option value="draft">草稿</option><option value="standard">标准</option>
+          <option value="fine">精细</option><option value="maximum">最高细节</option>
+          <option value="last" hidden>上次设置</option><option value="custom" disabled>自定义</option>
+        </select>
+        <button class="btn" type="button" data-last hidden>沿用上次</button>
+      </div>
+    </div>
+    <div class="ig-row" data-subject hidden>
+      <label class="form-label" for="__PICKER_ID__-subject">画面主题</label>
+      <input class="form-control" id="__PICKER_ID__-subject" name="subject" placeholder="想画什么？" autocomplete="off">
+    </div>
+    <div class="ig-row" data-reference hidden>
+      <label class="form-label" for="__PICKER_ID__-reference">参考图</label>
+      <input class="form-control" id="__PICKER_ID__-reference" name="reference" placeholder="本机图片路径或已附图片名称" autocomplete="off">
+    </div>
+    <div class="ig-row" data-model-row hidden>
+      <label class="form-label" for="__PICKER_ID__-model">模型</label>
+      <select class="form-select" id="__PICKER_ID__-model" name="model"></select>
+      <div class="ig-main" data-model-input hidden>
+        <label class="form-label" for="__PICKER_ID__-model-id">官方模型 ID</label>
+        <input class="form-control" id="__PICKER_ID__-model-id" name="modelId" placeholder="gpt-image-…" autocomplete="off">
+      </div>
+    </div>
+    <div class="ig-row" data-setting>
+      <label class="form-label" for="__PICKER_ID__-quality"><span data-quality-label>画质</span><small class="text-small text-muted" data-prompt-note>提示词要求</small></label>
+      <select class="form-select" id="__PICKER_ID__-quality" name="quality"></select>
+    </div>
+    <div class="ig-row" data-setting>
+      <label class="form-label" for="__PICKER_ID__-ratio">画幅比例</label>
+      <select class="form-select tabular-nums" id="__PICKER_ID__-ratio" name="ratio"></select>
+      <div class="ig-main" data-ratio-input hidden>
+        <label class="form-label" for="__PICKER_ID__-ratio-text">自定义宽高比</label>
+        <input class="form-control tabular-nums" id="__PICKER_ID__-ratio-text" name="ratioText" placeholder="例如 21:9" autocomplete="off">
+      </div>
+    </div>
+    <div class="ig-row" data-setting>
+      <label class="form-label" for="__PICKER_ID__-size"><span data-size-label>成品尺寸</span></label>
+      <select class="form-select tabular-nums" id="__PICKER_ID__-size" name="size"></select>
+      <div class="ig-main" data-size-input hidden>
+        <label class="form-label" for="__PICKER_ID__-pixels">自定义宽 × 高（px）</label>
+        <input class="form-control tabular-nums" id="__PICKER_ID__-pixels" name="pixels" placeholder="宽 × 高，单位为像素" autocomplete="off">
+      </div>
+      <span class="ig-main text-small text-muted" data-size-help>需要时按比例缩放至成品尺寸。</span>
+    </div>
+    <div class="ig-row" data-complexity-row data-setting>
+      <label class="form-label" for="__PICKER_ID__-complexity">构图复杂度<small class="text-small text-muted" data-prompt-note>提示词要求</small></label>
+      <select class="form-select" id="__PICKER_ID__-complexity" name="complexity"></select>
+    </div>
+    <div class="ig-row" data-setting>
+      <label class="form-label" for="__PICKER_ID__-background">背景</label>
+      <select class="form-select" id="__PICKER_ID__-background" name="background">
+        <option value="opaque">不透明</option><option value="transparent">透明</option><option value="auto">自动</option>
+      </select>
+    </div>
+    <div class="ig-row" data-setting>
+      <label class="form-label" for="__PICKER_ID__-format">文件格式</label>
+      <select class="form-select" id="__PICKER_ID__-format" name="format">
+        <option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WebP</option>
+      </select>
+    </div>
+    <div class="ig-row">
+      <label class="form-label" for="__PICKER_ID__-count">张数</label>
+      <select class="form-select tabular-nums" id="__PICKER_ID__-count" name="n"></select>
+      <div class="ig-main" data-count-input hidden>
+        <label class="form-label" for="__PICKER_ID__-total">自定义总张数</label>
+        <input class="form-control tabular-nums" id="__PICKER_ID__-total" name="total" type="number" min="1" step="1" inputmode="numeric">
+      </div>
+    </div>
+    <div class="ig-row" data-intent hidden>
+      <label class="form-label" for="__PICKER_ID__-intent">本次操作</label>
+      <select class="form-select" id="__PICKER_ID__-intent" name="intent">
+        <option value="preview">仅预演参数（免费）</option><option value="generate">实际生成图片</option>
+      </select>
+    </div>
+    <p class="text-small text-muted" data-hint></p>
+    <p class="text-destructive" data-error role="alert" hidden></p>
+    <div class="viz-row ig-actions">
+      <button class="btn btn-primary" type="button" data-submit>提交参数</button>
+      <span class="text-small" data-status role="status" aria-live="polite"></span>
+    </div>
+    <div data-fallback hidden>
+      <label class="form-label" for="__PICKER_ID__-reply">将这行设置粘贴到聊天中即可提交</label>
+      <textarea class="form-control" id="__PICKER_ID__-reply" data-reply rows="3" readonly></textarea>
+      <button class="btn ig-detail" type="button" data-copy>复制设置</button>
+    </div>
+  </form>
+  <script type="application/json" data-config>__PICKER_CONFIG__</script>
+</section>
+<script>
+(() => {
+  const root = document.getElementById("__PICKER_ID__");
+  const get = name => root.querySelector("[data-" + name + "]");
+  const cfg = JSON.parse(get("config").textContent);
+  const form = root.querySelector("form");
+  const field = name => form.elements.namedItem(name);
+  const setOptions = (node, choices) => node.replaceChildren(...choices.map(([value, label]) => new Option(label, value)));
+  const fixed = cfg.fixed;
+  const sun = "gpt-image-2.6-sunburst";
+  const catalog = cfg.catalog;
+  const models = Object.entries(catalog.models).filter(([,item]) => item.label).map(([id,item]) => [id,item.label]);
+  models.push(["other","其他官方模型…"]);
+  const presets = {
+    draft:    {quality:"low",    size:"1024x1024", complexity:"low"},
+    standard: {quality:"medium", size:"1536x864",  complexity:"medium"},
+    fine:     {quality:"high",   size:"2048x1152", complexity:"high"},
+    maximum:  {quality:"max",    size:"3840x2160", complexity:"high"}
+  };
+  const base = {background:"opaque", format:"png", n:1};
+  const commonLevels = [["low","低 · low"],["medium","中 · medium"],["high","高 · high"]];
+  const qualityLevels = [...commonLevels,["xhigh","极高 · xhigh"],["max","最高 · max"],["auto","自动 · auto"]];
+  const backgrounds = [["opaque","不透明"],["transparent","透明"],["auto","自动"]];
+  const ratios = ["16:9","3:2","4:3","5:4","1:1","4:5","3:4","2:3","9:16"];
+  const scales = {
+    "16:9":[80,96,120,128,160,240], "3:2":[384,512,640,768,1024],
+    "4:3":[256,320,384,512,640,768], "5:4":[192,256,320,384,512,640], "1:1":[1024,1536,2048,2560,2880]
+  };
+  function verifiedLike(model) {
+    if (model === fixed.model && cfg.modelLike) return cfg.modelLike;
+    return model === cfg.last?.model ? cfg.last?.modelLike : null;
+  }
+  function profile(model) {
+    if (model === "system") return "builtin";
+    const id = catalog.models[model] ? model : verifiedLike(model);
+    return catalog.models[id]?.family || "unknown";
+  }
+  const isApi = () => field("channel").value === "api";
+  const modelId = () => !isApi() ? "system" : field("model").value === "other" ? field("modelId").value.trim() : field("model").value;
+  const activeProfile = () => profile(modelId());
+  const hasComplexity = mode => mode === "builtin" || catalog.families[mode]?.complexity === true;
+  const action = () => cfg.intent === "choose" ? field("intent").value : cfg.intent;
+  let sending = false, sent = false, revision = 0, draft = {};
+  let routeChosen = !!fixed.channel, ratioChosen = !!(cfg.aspect || fixed.size), rememberedModel = sun;
+  // Keep a reduced width:height ratio in submissions even when users enter an equivalent ratio such as 32:18.
+  function reduced(w,h) {
+    let a = w, b = h;
+    while (b) [a,b] = [b,a%b];
+    return w/a + ":" + h/a;
+  }
+  function dimensions(value) {
+    const match = /^([1-9]\d{0,7})\s*[x×]\s*([1-9]\d{0,7})$/i.exec(String(value || "").trim());
+    return match ? [Number(match[1]),Number(match[2])] : null;
+  }
+  function parseRatio(value) {
+    const match = /^([1-9]\d{0,7})\s*[:：/]\s*([1-9]\d{0,7})$/.exec(String(value || "").trim());
+    return match ? reduced(Number(match[1]),Number(match[2])) : "";
+  }
+  const ratioOf = size => { const d = dimensions(size); return d ? reduced(...d) : null; };
+  const area = size => { const d = dimensions(size); return d ? d[0]*d[1] : 0; };
+  const orientation = r => { const [w,h] = r.split(":").map(Number); return w === h ? "square" : w > h ? "landscape" : "portrait"; };
+  const shapeNames = {landscape:"横版",portrait:"竖版",square:"方形"};
+  const fixedRatio = ratioOf(fixed.size) || (cfg.aspect === "square" ? "1:1" : parseRatio(cfg.aspect)) || (cfg.aspect === "auto" ? "auto" : "");
+  const selectedRatio = () => field("ratio").value === "custom" ? parseRatio(field("ratioText").value) : field("ratio").value;
+  const matchesRequest = r => !cfg.aspect || cfg.aspect === "auto" || (r && r !== "auto" && (shapeNames[cfg.aspect] ? orientation(r) === cfg.aspect : r === cfg.aspect));
+  function fitsModel(size, mode) {
+    const fixedSizes = catalog.families[mode]?.sizes;
+    if (fixedSizes) return fixedSizes.includes(size);
+    const d = dimensions(size);
+    if (!d) return false;
+    if (mode === "builtin") return true;
+    const [w,h] = d;
+    return w%16 === 0 && h%16 === 0 && Math.max(w,h) <= 3840 && Math.max(w,h) <= 3*Math.min(w,h) &&
+      w*h >= 655360 && w*h <= 8294400;
+  }
+  function sizeChoices(ratio, mode) {
+    if (!parseRatio(ratio)) return [];
+    const fixedSizes = catalog.families[mode]?.sizes;
+    if (fixedSizes) return fixedSizes.filter(s => ratioOf(s) === ratio);
+    const [a,b] = ratio.split(":").map(Number);
+    const long = Math.max(a,b);
+    const step = mode === "builtin" ? 1 : 16;
+    const factors = scales[long + ":" + Math.min(a,b)] ||
+      [1024,1536,2048,2560,3840].map(edge => Math.max(step,Math.round(edge/long/step)*step));
+    const candidates = factors.map(k => a*k + "x" + b*k);
+    return [...new Set(candidates)].filter(s => fitsModel(s,mode));
+  }
+  function sizeLabel(size) {
+    const [w,h] = dimensions(size);
+    const long = Math.max(w,h), short = Math.min(w,h);
+    const suffix = long === 3840 && short === 2160 ? " · 4K" : long === 2048 && short === 1152 ? " · 2K" : "";
+    return w + " × " + h + suffix;
+  }
+  function ratioLabel(ratio) { return ratio + " · " + shapeNames[orientation(ratio)]; }
+  function renderRatios(wanted, mode) {
+    if (fixed.size === "auto" && mode !== "builtin" && !cfg.aspect) {
+      setOptions(field("ratio"),[["auto","由模型选择画幅"]]);
+      field("ratioText").value = "";
+      return;
+    }
+    let choices = (mode === "classic" ? ["3:2","1:1","2:3"] : ratios).filter(matchesRequest);
+    if (fixedRatio && fixedRatio !== "auto") choices = [fixedRatio];
+    const custom = parseRatio(wanted);
+    const customAllowed = !fixedRatio && mode !== "classic";
+    const options = choices.map(r => [r,ratioLabel(r)]);
+    if (!cfg.aspect || cfg.aspect === "auto") options.push(["auto","自动选择画幅"]);
+    if (customAllowed) options.push(["custom","自定义比例…"]);
+    setOptions(field("ratio"),options);
+    let selected = fixedRatio || wanted;
+    if (!options.some(([id]) => id === selected)) {
+      if (customAllowed && custom && matchesRequest(custom)) selected = "custom";
+      else selected = choices.find(r => custom && orientation(r) === orientation(custom)) || choices[0] || "";
+    }
+    field("ratio").value = selected;
+    field("ratioText").value = selected === "custom" ? custom : "";
+  }
+  function renderPixels(wanted, mode) {
+    const r = selectedRatio();
+    const sizes = sizeChoices(r,mode);
+    if (r && r === ratioOf(wanted) && fitsModel(wanted,mode) && !sizes.includes(wanted)) sizes.push(wanted);
+    sizes.sort((a,b) => area(a)-area(b));
+    const options = sizes.map(s => [s,sizeLabel(s)]);
+    if (r === "auto") options.push(["auto","自动"]);
+    else if (r) {
+      if (mode === "builtin" || fixed.size === "auto") options.push(["auto",mode === "builtin" ? "随原图 · 只定比例" : "模型自动选择像素"]);
+      if (mode !== "classic") options.push(["custom","自定义宽 × 高…"]);
+    }
+    if (!options.length) options.push(["","等待有效比例"]);
+    setOptions(field("size"),options);
+    const exact = fixed.size || wanted;
+    if (fixed.size && !options.some(([id]) => id === fixed.size)) {
+      // Keep the explicit request visible when the user switches to an incompatible model.
+      field("size").add(new Option(dimensions(fixed.size) ? sizeLabel(fixed.size) : "自动",fixed.size));
+    }
+    if ([...field("size").options].some(o => o.value === exact)) field("size").value = exact;
+    else if (sizes.length) {
+      const target = area(wanted) || area(presets.standard.size);
+      field("size").value = sizes.reduce((a,b) => Math.abs(area(a)-target) <= Math.abs(area(b)-target) ? a : b);
+    } else field("size").selectedIndex = 0;
+    field("pixels").value = "";
+  }
+  function selections() {
+    const mode = activeProfile();
+    const n = Number(field("n").value === "custom" ? field("total").value : field("n").value);
+    const v = {channel:field("channel").value, model:modelId(), n};
+    const like = verifiedLike(v.model);
+    if (like && !catalog.models[v.model]) v.modelLike = like;
+    if (mode === "unknown") return v;
+    const pixels = field("pixels").value.trim();
+    v.aspect = selectedRatio();
+    v.size = field("size").value === "custom" ? (dimensions(pixels)?.join("x") || pixels) : field("size").value;
+    v.quality = field("quality").value;
+    if (hasComplexity(mode)) v.complexity = field("complexity").value;
+    v.background = field("background").value;
+    v.format = field("format").value;
+    return v;
+  }
+  function fill(values, keepModelInput = false) {
+    const v = {...base,...presets.standard,...values,...fixed};
+    field("channel").value = v.channel;
+    if (v.model === "system" || v.model == null) v.model = rememberedModel;
+    setOptions(field("model"),models);
+    field("model").value = !keepModelInput && models.some(([id]) => id === v.model) ? v.model : "other";
+    const customId = field("model").value === "other" ? v.model : "";
+    if (field("modelId").value !== customId) field("modelId").value = customId;
+    const mode = activeProfile();
+    if (isApi() && mode !== "unknown") rememberedModel = v.model;
+    const capabilities = catalog.families[mode];
+    const qualities = mode === "builtin" ? qualityLevels : qualityLevels.filter(([id]) => capabilities?.quality.includes(id));
+    setOptions(field("quality"),qualities);
+    field("quality").value = qualities.some(([id]) => id === v.quality) ? v.quality : "high";
+    setOptions(field("complexity"),commonLevels);
+    field("complexity").value = v.complexity || "medium";
+    const bg = backgrounds.map(([id,label]) => [id,id === "transparent" && capabilities?.transparency === "preview" ? "透明（预览）" : label]);
+    setOptions(field("background"),bg);
+    field("background").value = bg.some(([id]) => id === v.background) ? v.background : "opaque";
+    field("format").value = v.format;
+    field("n").value = Number.isInteger(v.n) && v.n >= 1 && v.n <= 10 ? String(v.n) : "custom";
+    field("total").value = field("n").value === "custom" && v.n > 0 ? v.n : "";
+    renderRatios(v.aspect || ratioOf(v.size) || "auto",mode);
+    renderPixels(v.size,mode);
+  }
+  function errors(v) {
+    const out = [];
+    if (!cfg.subject && !field("subject").value.trim()) out.push("请填写画面主题。");
+    if (cfg.needReference && !field("reference").value.trim()) out.push("请填写参考图路径或已附图片名称。");
+    if (!Number.isSafeInteger(v.n) || v.n < 1) out.push("张数须为正整数。");
+    if (isApi() && !/^(gpt-image-[a-z0-9.-]+|chatgpt-image-latest)$/.test(v.model)) out.push("请填写官方图像模型 ID。");
+    const mode = activeProfile();
+    if (mode === "unknown") return out;
+    if (!v.aspect) out.push("请填写有效的宽高比，例如 16:9。");
+    else if (!matchesRequest(v.aspect)) out.push("请选择本次指定的画幅。");
+    const d = dimensions(v.size);
+    if (d && v.aspect !== ratioOf(v.size)) out.push("宽高像素需要与所选比例一致。");
+    if (v.size !== "auto" && v.aspect && v.aspect !== "auto" && (!d || !fitsModel(v.size,mode))) {
+      if (mode === "classic") out.push("此模型可用 1024 × 1024、1536 × 1024 或 1024 × 1536。");
+      else if (mode === "builtin") out.push("请填写成品的宽 × 高像素。");
+      else out.push("原生尺寸需为 16 的倍数，长边 ≤ 3840 px，长短边比 ≤ 3，总像素为 655,360 至 8,294,400。");
+    }
+    if (fixed.quality && fixed.quality !== v.quality) out.push("该模型不支持本次指定的画质档位。");
+    if (fixed.complexity && !hasComplexity(mode)) out.push("该模型没有本次指定的复杂度档位。");
+    if (fixed.background && fixed.background !== v.background) out.push("该模型不支持本次指定的背景。");
+    if (v.format === "jpeg" && v.background === "transparent") out.push("透明背景请选 PNG 或 WebP。");
+    return out;
+  }
+  function refresh() {
+    const v = selections(), mode = activeProfile(), unknown = mode === "unknown", issues = errors(v);
+    if (unknown) draft.n = v.n;
+    else draft = {...draft,...v};
+    get("model-row").hidden = !isApi();
+    get("model-input").hidden = !isApi() || field("model").value !== "other";
+    for (const row of root.querySelectorAll("[data-setting]")) row.hidden = unknown;
+    get("complexity-row").hidden = !hasComplexity(mode);
+    for (const note of root.querySelectorAll("[data-prompt-note]")) note.hidden = isApi();
+    get("quality-label").textContent = isApi() ? "渲染画质" : "画质";
+    get("size-label").textContent = isApi() ? "原生尺寸" : "成品尺寸";
+    if (v.size === "auto" && v.aspect !== "auto") {
+      get("size-help").textContent = isApi() ? "像素由模型决定，画幅比例写入提示词。" : "按比例裁齐，保留原图可用的像素。";
+    } else get("size-help").textContent = isApi() ? "按所选像素向模型请求原图。" : "需要时按比例缩放至成品尺寸。";
+    get("ratio-input").hidden = field("ratio").value !== "custom";
+    get("size-input").hidden = field("size").value !== "custom";
+    get("count-input").hidden = field("n").value !== "custom";
+    get("error").textContent = issues.join(" ");
+    get("error").hidden = !issues.length;
+    get("hint").textContent = unknown ? "先核对这个模型支持的参数，再选择档位。" : "";
+    get("hint").hidden = !unknown;
+    for (const name of ["channel","model","quality","complexity","background","format","n","ratio","ratioText","size","modelId","pixels","total","intent","preset","subject","reference"]) {
+      const key = {modelId:"model",pixels:"size",total:"n"}[name] || name;
+      const ratioLocked = (name === "ratio" || name === "ratioText") && (!!fixedRatio || field("ratio").options.length === 1);
+      field(name).disabled = sent || sending || key in fixed || ratioLocked || (name === "size" && (v.aspect === "auto" || !v.aspect));
+    }
+    get("last").disabled = sent || sending;
+    const previousRoute = cfg.last?.channel;
+    get("last").textContent = previousRoute && previousRoute !== v.channel && !routeChosen ?
+      "沿用上次 · " + (previousRoute === "api" ? "API" : "内置") : "沿用上次";
+    get("submit").disabled = sent || sending || !!issues.length;
+    const generateLabel = "生成 " + (v.n > 0 ? v.n : "…") + " 张" + (isApi() ? "（使用 API 额度）" : "");
+    get("submit").textContent = sent ? "已提交" : sending ? "正在提交…" : unknown ? "核对模型参数" : action() === "preview" ? "提交免费预演" : generateLabel;
+  }
+  function applyPreset(id) {
+    const current = selections();
+    if (id === "last") {
+      const last = {...cfg.last};
+      if (routeChosen) last.channel = current.channel;
+      if (ratioChosen) last.aspect = current.aspect;
+      fill(last);
+    } else {
+      const p = presets[id];
+      fill({...base,...p,channel:current.channel,model:current.model,aspect:ratioChosen ? current.aspect : ratioOf(p.size)});
+    }
+    field("preset").value = id;
+  }
+  function save() {
+    if (!window.openai?.setWidgetState) return;
+    const values = selections();
+    if (errors(values).length || (values.size && values.size !== "auto" && !dimensions(values.size))) return;
+    // Subject, reference paths and credentials do not belong in restorable settings.
+    const privateContent = {id: root.id, revision: ++revision, preset: field("preset").value, action: action(), routeChosen, ratioChosen, sent};
+    Promise.resolve(window.openai.setWidgetState({modelContent:values, privateContent})).catch(() => {});
+  }
+  function restore(snapshot) {
+    const ui = snapshot?.privateContent, data = snapshot?.modelContent;
+    if (ui?.id !== root.id || sending || sent || !data || !["api","builtin"].includes(data.channel) || !(ui.revision > revision)) return;
+    revision = ui.revision;
+    routeChosen = !!fixed.channel || ui.routeChosen === true;
+    ratioChosen = !!(cfg.aspect || fixed.size) || ui.ratioChosen === true;
+    fill(data);
+    field("preset").value = Object.hasOwn(presets, ui.preset) || (ui.preset === "last" && cfg.last) ? ui.preset : "custom";
+    if (cfg.intent === "choose") field("intent").value = ui.action === "generate" ? "generate" : "preview";
+    sent = ui.sent === true;
+    refresh();
+  }
+  function message() {
+    const v = selections(), subject = cfg.subject || field("subject").value.trim();
+    const reference = cfg.needReference ? " 参考图 " + field("reference").value.trim() + "。" : "";
+    const task = " 主题 " + subject + "。" + reference;
+    if (activeProfile() === "unknown") {
+      return "请先核对这个官方模型支持的参数，再给我对应的选单。" + task + " 参数 " +
+        JSON.stringify({...v, intent:action(), fixed:cfg.fixed, requestedAspect:cfg.aspect});
+    }
+    const verb = action() === "preview" ? "请仅免费预演这套生图参数。" : "请按这套参数实际出图。";
+    return verb + task + " 参数 " + JSON.stringify(v);
+  }
+  function showCopy(prompt) {
+    get("fallback").hidden = false;
+    get("reply").value = prompt;
+    get("reply").focus();
+    get("reply").select();
+    get("status").textContent = "也可以手动提交下方设置。";
+  }
+  async function submit() {
+    if (sending || sent || errors(selections()).length) return;
+    const prompt = message();
+    if (!window.openai?.sendFollowUpMessage) { showCopy(prompt); return; }
+    sending = true;
+    get("status").textContent = "";
+    refresh();
+    try {
+      const title = activeProfile() === "unknown" ? "核对官方模型参数" : action() === "preview" ? "提交免费生图预演" : "提交生图参数";
+      await window.openai.sendFollowUpMessage({prompt, title});
+      sent = true;
+      get("status").textContent = "设置已发回聊天。";
+      get("fallback").hidden = true;
+      save();
+    } catch {
+      showCopy(prompt);
+    } finally {
+      sending = false;
+      refresh();
+    }
+  }
+  function edited(e) {
+    if (!e.target.name || sent || sending) return;
+    get("fallback").hidden = true;
+    get("status").textContent = "";
+    if (e.target === field("preset")) {
+      applyPreset(e.target.value);
+    } else if (e.target === field("channel")) {
+      routeChosen = true;
+      fill({...draft,channel:field("channel").value,model:rememberedModel});
+      field("preset").value = "custom";
+    } else if (e.target === field("model") || e.target === field("modelId")) {
+      fill({...draft,channel:"api",model:modelId()},field("model").value === "other");
+      field("preset").value = "custom";
+    } else if (e.target === field("ratio") || e.target === field("ratioText")) {
+      ratioChosen = true;
+      renderPixels(draft.size,activeProfile());
+      field("preset").value = "custom";
+    } else if (![field("intent"),field("subject"),field("reference")].includes(e.target)) {
+      field("preset").value = "custom";
+    }
+    refresh();
+    save();
+  }
+  setOptions(field("n"), [...Array.from({length:10}, (_,i) => [String(i+1), (i+1) + " 张"]), ["custom","自定义总张数…"]]);
+  root.querySelector("h3").textContent = (cfg.subject ? cfg.subject + " · " : "") + "生图参数";
+  get("subject").hidden = !!cfg.subject;
+  get("reference").hidden = !cfg.needReference;
+  get("intent").hidden = cfg.intent !== "choose";
+  get("last").hidden = !cfg.last;
+  for (const key of [...Object.keys(fixed), ...(fixedRatio ? ["ratio"] : [])]) {
+    const label = field(key).labels[0];
+    label.append(document.createElement("br"), Object.assign(document.createElement("span"), {className:"text-small text-muted", textContent:"本次已定"}));
+  }
+  applyPreset("draft");
+  refresh();
+  restore(window.openai?.widgetState);
+  window.addEventListener("openai:set_globals", e => restore(e.detail?.globals?.widgetState));
+  form.addEventListener("change", e => { if (e.target.tagName === "SELECT") edited(e); });
+  form.addEventListener("input", e => { if (e.target.tagName === "INPUT") edited(e); });
+  get("last").addEventListener("click", () => { applyPreset("last"); get("fallback").hidden = true; get("status").textContent = ""; refresh(); save(); });
+  get("submit").addEventListener("click", submit);
+  form.addEventListener("submit", e => { e.preventDefault(); submit(); });
+  get("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(get("reply").value); get("status").textContent = "已复制，粘贴到聊天即可。"; }
+    catch { get("reply").focus(); get("reply").select(); get("status").textContent = "设置已选中，可使用系统复制。"; }
+  });
+})();
+</script>

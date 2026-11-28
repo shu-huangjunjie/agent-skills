@@ -12,6 +12,7 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 
 | 技能 / Skill | 功能 / Description |
 | --- | --- |
+| [imagegen-picker](./codex/imagegen-picker/SKILL.md) | 在同一张表中选择内置生图或官方 Images API，再按入口选比例、像素、画质和格式。 / Choose the image route, aspect ratio, dimensions, quality, and format in one inline form. |
 | [antigravity-cli](./codex/antigravity-cli/SKILL.md) | 从 Codex 调用 Antigravity CLI，确认账号和模型后执行前端任务。附带的 Windows 脚本需要 PowerShell 7 和 `agy.exe`。 / Run frontend tasks from Codex with Antigravity CLI after confirming the account and model. The Windows helper requires PowerShell 7 and `agy.exe`. |
 | [codex-ultra-subagent-model](./codex/codex-ultra-subagent-model/SKILL.md) | 用户提出子代理分工或开始新的 Ultra 任务时，确认本次子代理的模型和推理强度。 / Choose the subagent model and reasoning effort when requesting delegation or starting an Ultra task. |
 
@@ -30,22 +31,37 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 ├── sync-skills.cmd                 # 双击同步 / Double-click to sync
 ├── Sync-Skills.ps1                 # 检查、提交、推送 / Check, commit, push
 ├── codex/
-│   ├── antigravity-cli/
-│   │   ├── SKILL.md
-│   │   └── scripts/
-│   │       └── Invoke-Antigravity.ps1
-│   └── codex-ultra-subagent-model/
-│       └── SKILL.md
+│   ├── imagegen-picker/            # SKILL.md, assets/, scripts/
+│   ├── antigravity-cli/            # SKILL.md, assets/, scripts/
+│   └── codex-ultra-subagent-model/ # SKILL.md, assets/, scripts/
 └── antigravity/
     └── codex-cli/
         ├── SKILL.md
         ├── README.md
+        ├── assets/
         ├── scripts/
         │   ├── Invoke-Codex.ps1
-        │   └── invoke_codex.sh
+        │   ├── invoke_codex.sh
+        │   └── show_choices.py
         └── references/
             └── figure-guidelines.md
 ```
+
+## 聊天内参数选择 / Inline choices
+
+在 Codex 中，三个技能用 `visualize` 由上到下显示当前可选参数，点一次提交。生图先选入口和画幅比例；子代理把模型和推理强度放在一起；Antigravity CLI 先确认账号，再从该账号查到的模型里选择。Google Antigravity 中的 `codex-cli` 用该应用的原生互动表单，选好后复制一行发回聊天。已经给足参数的请求直接沿用本次选择。
+
+The Codex skills use vertical inline forms via `visualize`. Google Antigravity uses its native inline artifact and a copy-to-chat reply. Each skill folder includes its own form resources. A text-only session accepts the same choices in one reply.
+
+### 安装生图选单 / Install the image picker
+
+```text
+$skill-installer 请从 https://github.com/shu-huangjunjie/agent-skills/tree/main/codex/imagegen-picker 安装 imagegen-picker 到我的个人技能目录。
+```
+
+手动安装时，将整个 `codex/imagegen-picker/` 放入个人 Codex 技能目录。表单只用 Python 3 标准库。实际调用官方 API 的解释器需要 `openai`、`Pillow`，并从用户环境读取 `OPENAI_API_KEY`。
+
+For manual installation copy the complete skill folder. The form uses Python 3. For official API requests install the OpenAI Python SDK and Pillow in the interpreter running the helper and configure the key in your user environment.
 
 ## antigravity-cli
 
@@ -91,9 +107,9 @@ Open the target project in Codex and ask `$antigravity-cli` to list models, chan
 $skill-installer 请从 https://github.com/shu-huangjunjie/agent-skills/tree/main/codex/codex-ultra-subagent-model 安装 codex-ultra-subagent-model 到我的个人技能目录。
 ```
 
-也可以手动安装。下载 [SKILL.md](https://raw.githubusercontent.com/shu-huangjunjie/agent-skills/main/codex/codex-ultra-subagent-model/SKILL.md)，在个人技能目录下创建 `codex-ultra-subagent-model` 文件夹，把文件保存到下表所示位置。若设置了 `CODEX_HOME`，请使用该目录下的 `skills/codex-ultra-subagent-model/SKILL.md`。
+也可以手动安装。下载仓库 ZIP，将整个 `codex/codex-ultra-subagent-model/` 复制到个人技能目录，保留其中的 `SKILL.md`、`assets/` 和 `scripts/`。若设置了 `CODEX_HOME`，请放在该目录的 `skills/` 下。
 
-For a manual install, download the linked file and save it at the path for your system. If you set `CODEX_HOME`, use the `skills/codex-ultra-subagent-model/` folder inside it.
+For a manual install, copy the entire skill folder, including its form assets and renderer. If you set `CODEX_HOME`, use the `skills/` folder inside it.
 
 | 系统 / System | 默认文件位置 / Default file location |
 | --- | --- |

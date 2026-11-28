@@ -1,0 +1,149 @@
+<section id="__FORM_ID__" aria-labelledby="__FORM_ID__-title">
+  <style>
+    #__FORM_ID__ form, #__FORM_ID__ [data-fields] {display:grid;gap:.8em}
+    #__FORM_ID__ h3 {margin:0 0 .7em;padding-inline-end:5em;overflow-wrap:anywhere}
+    #__FORM_ID__ [data-row] {display:grid;grid-template-columns:minmax(7em, 26%) minmax(0, 1fr);gap:.6em;align-items:center}
+    #__FORM_ID__ [hidden] {display:none}
+    #__FORM_ID__ .actions {display:flex;align-items:center;flex-wrap:wrap;gap:.6em}
+    #__FORM_ID__ [data-fallback]:not([hidden]) {display:grid;gap:.35em}
+    @media (max-width:440px) {#__FORM_ID__ [data-row] {grid-template-columns:minmax(0,1fr);gap:.3em}}
+    .standalone #__FORM_ID__ {color:var(--foreground, CanvasText);font:inherit}
+    .standalone #__FORM_ID__ :is(select,input,button) {font:inherit;box-sizing:border-box;border:1px solid var(--border, ButtonBorder);border-radius:.6em;padding:.5em .8em;color:var(--foreground, CanvasText);background:var(--content, Canvas)}
+    .standalone #__FORM_ID__ :is(select,input) {min-width:0;width:100%}
+    .standalone #__FORM_ID__ button {background:var(--primary, ButtonFace);color:var(--primary-foreground, ButtonText)}
+  </style>
+  <h3 id="__FORM_ID__-title"></h3>
+  <form>
+    <div data-fields></div>
+    <div class="actions"><button type="button" class="btn btn-primary"></button><span aria-live="polite" class="text-small"></span></div>
+    <label data-fallback class="form-label" hidden>将这一行发到聊天<input class="form-control" type="text" readonly></label>
+  </form>
+  <script type="application/json" data-config>__FORM_CONFIG__</script>
+  <script>
+  (() => {
+    const root = document.getElementById("__FORM_ID__");
+    const cfg = JSON.parse(root.querySelector("[data-config]").textContent);
+    const form = root.querySelector("form");
+    const submit = form.querySelector("button");
+    const status = form.querySelector("[aria-live]");
+    const fallback = form.querySelector("[data-fallback]");
+    const reply = fallback.querySelector("input");
+    const bridge = () => cfg.host === "codex" ? window.openai : undefined;
+    let sending = false;
+    let sent = false;
+    root.querySelector("h3").textContent = cfg.title;
+    submit.textContent = cfg.host === "antigravity" ? "复制选择" : cfg.action;
+
+    const rows = cfg.fields.map(field => {
+      const row = document.createElement("div");
+      row.dataset.row = "";
+      const label = document.createElement("label");
+      label.className = "form-label";
+      label.textContent = field.label;
+      const control = document.createElement(field.choices ? "select" : "input");
+      control.name = field.key;
+      control.id = root.id + "-" + field.key;
+      label.htmlFor = control.id;
+      control.className = field.choices ? "form-select" : "form-control";
+      control.required = !field.optional;
+      if (!field.choices) {
+        control.maxLength = 220;
+        control.autocomplete = "off";
+        control.value = field.value || "";
+      }
+      if (field.placeholder) control.placeholder = field.placeholder;
+      row.append(label, control);
+      form.querySelector("[data-fields]").append(row);
+      return {field, row, control};
+    });
+    const matches = (rules, values) =>
+      Object.entries(rules || {}).every(([key, allowed]) => allowed.includes(values[key]));
+
+    function refresh(draft = {}) {
+      const values = Object.create(null);
+      for (const {field, row, control} of rows) {
+        row.hidden = !matches(field.when, values);
+        control.disabled = row.hidden || !!field.fixed || sending || sent;
+        if (row.hidden) continue;
+        const desired = field.fixed ? field.value : (draft[field.key] ?? control.value);
+        if (field.choices) {
+          const options = field.choices.filter(([, , when]) => matches(when, values));
+          const keys = options.map(([key]) => key);
+          control.replaceChildren(...options.map(([key, label]) => new Option(label, key)));
+          control.value = keys.includes(desired) ? desired
+            : keys.includes(field.value) ? field.value : (keys[0] || "");
+        } else {
+          control.value = desired || "";
+          control.setCustomValidity(!field.optional && !control.value.trim() ? "请填写这一项。" : "");
+        }
+        values[field.key] = control.value.trim();
+      }
+      submit.disabled = sent || sending || rows.some(({field, row, control}) =>
+        !row.hidden && (field.fixed && control.value !== field.value || !field.optional && !control.value.trim()));
+      return values;
+    }
+    function save(values) {
+      bridge()?.setWidgetState?.({modelContent:null, privateContent:{id:root.id, values, sent}})?.catch(() => {});
+    }
+    function restore(state) {
+      const saved = state?.privateContent;
+      if (saved?.id !== root.id || sending) return;
+      sent = sent || saved.sent === true;
+      refresh(saved.values);
+      if (sent) status.textContent = "已提交。";
+    }
+    function edited() {
+      fallback.hidden = true;
+      status.textContent = "";
+      save(refresh());
+    }
+    form.addEventListener("input", event => { if (event.target.name) edited(); });
+    async function send(event) {
+      event.preventDefault();
+      if (sending || sent) return;
+      const values = refresh();
+      if (submit.disabled || !form.reportValidity()) return;
+      const prompt = cfg.reply + " " + JSON.stringify(values);
+      if (bridge()?.sendFollowUpMessage) {
+        sending = true;
+        refresh();
+        try {
+          await bridge().sendFollowUpMessage({prompt, title:cfg.action});
+          sent = true;
+          fallback.hidden = true;
+          status.textContent = "已提交。";
+          save(values);
+          return;
+        } catch {
+          status.textContent = "可重新提交，或将下方设置发到聊天。";
+        } finally {
+          sending = false;
+          refresh();
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(prompt);
+          status.textContent = "已复制，请粘贴到聊天。";
+        } catch {
+          status.textContent = "请复制下方设置，发到聊天。";
+        }
+      }
+      reply.value = prompt;
+      fallback.hidden = false;
+      reply.focus();
+      reply.select();
+    }
+    submit.addEventListener("click", send);
+    form.addEventListener("submit", send);
+    form.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.isComposing && event.target.matches("input[name]")) {
+        event.preventDefault();
+        submit.click();
+      }
+    });
+    refresh();
+    restore(bridge()?.widgetState);
+    window.addEventListener("openai:set_globals", event => restore(event.detail?.globals?.widgetState));
+  })();
+  </script>
+</section>

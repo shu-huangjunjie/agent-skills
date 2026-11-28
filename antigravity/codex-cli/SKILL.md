@@ -26,6 +26,14 @@ Use this skill to invoke **OpenAI Codex CLI** (`codex`) cleanly from **Google An
 
 ## Quick Start
 
+### Choose settings together when clarification is needed
+
+Use the mode implied by the request. A clear request to check the environment goes straight to `Doctor`. Use the configured CLI defaults for unspecified optional settings unless the user wants to choose them. When a decision is needed, collect the outstanding choices in one vertical form in the user's language. Keep explicitly chosen values fixed and show only applicable fields.
+
+1. Prepare a task-local UTF-8 JSON object with `title`, `action`, `reply` (a short description of the current task) and ordered `fields`. Each field has a `key`, a `label`, and either `choices` containing `[value, label]` pairs, or a text input when `choices` is omitted. Set `value` and `fixed:true` for a confirmed setting.
+2. Put `mode` first. Offer `exec`, `illustrate`, `review`, and `doctor` as relevant; include `interactive` only with the Windows wrapper. For model and effort, use a condition such as `"when":{"mode":["exec","illustrate","review","interactive"]}`. Include “使用 CLI 默认值” (`default`) and list model IDs and efforts actually supported by the installed CLI/model. When model IDs cannot be enumerated, offer the default and a “填写模型 ID” (`custom`) choice, with a required `model_id` text field shown only when `model` is `custom`. Choice tuples can include a third item such as `{"model":["model-id"]}` for model-specific efforts. Intersect with the Windows wrapper's supported effort values (`low`, `medium`, `high`, `max`). Omit inapplicable fields and omit CLI flags for `default`.
+3. In Antigravity, read the available `generative_ui` skill. Run `python <skill_dir>/scripts/show_choices.py --config <options.json> --standalone` to produce the complete HTML on standard output. Save that HTML using the host's native artifact creation tool with `ArtifactMetadata` set to `UserFacing: true` and `RequestFeedback: false`. Embed the artifact inline using `<agent-embed src="file:///<artifact_path>/codex-options.html"></agent-embed>`. The single **复制选择** button copies the reply. If the clipboard is unavailable the complete reply is selectable. Wait for the user to send the settings in chat, then pass them to the applicable wrapper. In a text-only client, list the same choices in one message and accept one line.
+
 ### 1. Check Codex Availability (`Doctor`)
 
 Windows (PowerShell 5.1 or PowerShell 7):
