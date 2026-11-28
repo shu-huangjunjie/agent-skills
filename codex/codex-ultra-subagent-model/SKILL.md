@@ -1,5 +1,5 @@
 ---
-name: ultra-subagent-model
+name: codex-ultra-subagent-model
 description: 每当主代理开始新的 Ultra 推理任务，或用户要求用 Ultra 执行当前任务时，先询问本次子代理使用的模型与推理强度。也可显式调用以选择本次子代理配置。仅讨论 Ultra 或在资料中读到该词时跳过。
 ---
 

@@ -6,11 +6,20 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 
 ## 当前技能 / Available skills
 
+按安装技能的应用分组。 / Skills are grouped by the application where you install them.
+
+### Codex
+
 | 技能 / Skill | 功能 / Description |
 | --- | --- |
-| [codex-cli](./codex-cli/SKILL.md) | 从 Google Antigravity 等 Agent 工作流调用本地 OpenAI Codex CLI，完成科学与技术绘图、Python 脚本任务、非交互任务、代码审查和环境检查；Windows 脚本另支持交互终端。 / Invoke local OpenAI Codex CLI from Google Antigravity or other agent workflows for scientific figures, Python scripting, headless tasks, code review, and environment checks; the Windows wrapper also supports interactive terminals. |
-| [antigravity-cli](./antigravity-cli/SKILL.md) | 从 Codex 调用 Antigravity CLI，确认账号和模型后执行前端任务。附带的 Windows 脚本需要 PowerShell 7 和 `agy.exe`。 / Run frontend tasks from Codex with Antigravity CLI after confirming the account and model. The Windows helper requires PowerShell 7 and `agy.exe`. |
-| [ultra-subagent-model](./ultra-subagent-model/SKILL.md) | 在新的 Ultra 任务开始时选择子代理的模型与推理强度，同一任务只问一次。 / Choose the subagent model and reasoning effort once per Ultra task in Codex. |
+| [antigravity-cli](./codex/antigravity-cli/SKILL.md) | 从 Codex 调用 Antigravity CLI，确认账号和模型后执行前端任务。附带的 Windows 脚本需要 PowerShell 7 和 `agy.exe`。 / Run frontend tasks from Codex with Antigravity CLI after confirming the account and model. The Windows helper requires PowerShell 7 and `agy.exe`. |
+| [codex-ultra-subagent-model](./codex/codex-ultra-subagent-model/SKILL.md) | 在新的 Ultra 任务开始时选择子代理的模型与推理强度，同一任务只问一次。 / Choose the subagent model and reasoning effort once per Ultra task in Codex. |
+
+### Google Antigravity
+
+| 技能 / Skill | 功能 / Description |
+| --- | --- |
+| [codex-cli](./antigravity/codex-cli/SKILL.md) | 从 Google Antigravity 等 Agent 工作流调用本地 OpenAI Codex CLI，完成科学与技术绘图、Python 脚本任务、非交互任务、代码审查和环境检查；Windows 脚本另支持交互终端。 / Invoke local OpenAI Codex CLI from Google Antigravity or other agent workflows for scientific figures, Python scripting, headless tasks, code review, and environment checks; the Windows wrapper also supports interactive terminals. |
 
 ## 目录结构 / Directory structure
 
@@ -20,20 +29,22 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 ├── README.md
 ├── sync-skills.cmd                 # 双击同步 / Double-click to sync
 ├── Sync-Skills.ps1                 # 检查、提交、推送 / Check, commit, push
-├── antigravity-cli/
-│   ├── SKILL.md
-│   └── scripts/
-│       └── Invoke-Antigravity.ps1
-├── ultra-subagent-model/
-│   └── SKILL.md                    # 子代理模型选择 / Subagent model selection
-└── codex-cli/
-    ├── SKILL.md                    # 技能入口 / Agent instructions
-    ├── README.md                   # 技能说明 / Skill guide
-    ├── scripts/
-    │   ├── Invoke-Codex.ps1         # Windows PowerShell
-    │   └── invoke_codex.sh          # Bash
-    └── references/
-        └── figure-guidelines.md    # 绘图规范 / Figure guidelines
+├── codex/
+│   ├── antigravity-cli/
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   │       └── Invoke-Antigravity.ps1
+│   └── codex-ultra-subagent-model/
+│       └── SKILL.md
+└── antigravity/
+    └── codex-cli/
+        ├── SKILL.md
+        ├── README.md
+        ├── scripts/
+        │   ├── Invoke-Codex.ps1
+        │   └── invoke_codex.sh
+        └── references/
+            └── figure-guidelines.md
 ```
 
 ## antigravity-cli
@@ -45,12 +56,12 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 **安装技能。** 把下面这行发到新电脑上的 **Codex 对话框**。安装器会一起下载技能说明和 Windows 调用脚本。
 
 ```text
-$skill-installer 请从 https://github.com/shu-huangjunjie/agent-skills/tree/main/antigravity-cli 安装 antigravity-cli 到我的个人技能目录。
+$skill-installer 请从 https://github.com/shu-huangjunjie/agent-skills/tree/main/codex/antigravity-cli 安装 antigravity-cli 到我的个人技能目录。
 ```
 
-也可以下载仓库 ZIP，解压后把整个 `antigravity-cli` 文件夹复制到 `%USERPROFILE%\.codex\skills\`。如果设置了 `CODEX_HOME`，复制到该目录下的 `skills\`。安装后，`antigravity-cli\` 里应同时有 `SKILL.md` 和 `scripts\Invoke-Antigravity.ps1`。
+也可以下载仓库 ZIP，解压后把 `codex/` 下的整个 `antigravity-cli` 文件夹复制到 `%USERPROFILE%\.codex\skills\`。如果设置了 `CODEX_HOME`，复制到该目录下的 `skills\`。安装后，`antigravity-cli\` 里应同时有 `SKILL.md` 和 `scripts\Invoke-Antigravity.ps1`。
 
-On Windows, install PowerShell 7 and Antigravity CLI, then launch `agy` and sign in. Send the installer prompt above in Codex, or copy the entire skill folder into your personal Codex skills directory.
+On Windows, install PowerShell 7 and Antigravity CLI, then launch `agy` and sign in. Send the installer prompt above in Codex, or copy the entire `codex/antigravity-cli` folder into your personal Codex skills directory.
 
 ### 在 Codex 中使用 / Use in Codex
 
@@ -70,28 +81,28 @@ $antigravity-cli 请调整当前项目的登录页，让表单在手机窄屏上
 
 Open the target project in Codex and ask `$antigravity-cli` to list models, change the frontend, or open an interactive terminal. Confirm the CLI account first. For frontend work, choose a model when prompted. That model produces the patch, and Codex reviews, applies, and tests it.
 
-## 在新电脑上安装和使用 ultra-subagent-model / Set up on a new computer
+## 在新电脑上安装和使用 codex-ultra-subagent-model / Set up on a new computer
 
 ### 安装 / Install
 
 在新电脑上打开 Codex，把下面这行发到对话框。 / Open Codex on the new computer and send this prompt.
 
 ```text
-$skill-installer 请从 https://github.com/shu-huangjunjie/agent-skills/tree/main/ultra-subagent-model 安装 ultra-subagent-model 到我的个人技能目录。
+$skill-installer 请从 https://github.com/shu-huangjunjie/agent-skills/tree/main/codex/codex-ultra-subagent-model 安装 codex-ultra-subagent-model 到我的个人技能目录。
 ```
 
-也可以手动安装。下载 [SKILL.md](https://raw.githubusercontent.com/shu-huangjunjie/agent-skills/main/ultra-subagent-model/SKILL.md)，在个人技能目录下创建 `ultra-subagent-model` 文件夹，把文件保存到下表所示位置。若设置了 `CODEX_HOME`，请使用该目录下的 `skills/ultra-subagent-model/SKILL.md`。
+也可以手动安装。下载 [SKILL.md](https://raw.githubusercontent.com/shu-huangjunjie/agent-skills/main/codex/codex-ultra-subagent-model/SKILL.md)，在个人技能目录下创建 `codex-ultra-subagent-model` 文件夹，把文件保存到下表所示位置。若设置了 `CODEX_HOME`，请使用该目录下的 `skills/codex-ultra-subagent-model/SKILL.md`。
 
-For a manual install, download the linked file and save it at the path for your system. If you set `CODEX_HOME`, use the `skills/ultra-subagent-model/` folder inside it.
+For a manual install, download the linked file and save it at the path for your system. If you set `CODEX_HOME`, use the `skills/codex-ultra-subagent-model/` folder inside it.
 
 | 系统 / System | 默认文件位置 / Default file location |
 | --- | --- |
-| Windows | `%USERPROFILE%\.codex\skills\ultra-subagent-model\SKILL.md` |
-| macOS / Linux | `~/.codex/skills/ultra-subagent-model/SKILL.md` |
+| Windows | `%USERPROFILE%\.codex\skills\codex-ultra-subagent-model\SKILL.md` |
+| macOS / Linux | `~/.codex/skills/codex-ultra-subagent-model/SKILL.md` |
 
 ### 使用 / Use
 
-安装后，在新的 Codex 对话中试试下面这段对话。也可以在任务开头加上 `$ultra-subagent-model` 来显式调用技能。
+安装后，在新的 Codex 对话中试试下面这段对话。也可以在任务开头加上 `$codex-ultra-subagent-model` 来显式调用技能。
 
 > **你：** 用 Ultra 审查这个项目的最新改动。  
 > **Codex：** 这次任务的子代理用哪个模型？  
@@ -99,7 +110,7 @@ For a manual install, download the linked file and save it at the path for your 
 
 如果当前环境支持，`Astra Max` 会为本次任务中新建的子代理选择 GPT-6.2 Astra 和 `max` 推理强度。你也可以回答“跟随主代理”或“这次不用子代理”。开始下一个 Ultra 任务时会重新询问。
 
-In a new Codex chat, try “Use Ultra to review the latest changes in this project.” When prompted, choose Astra Max, inherit the parent model, or skip subagents. Your choice applies to this task. You can also invoke the skill explicitly with `$ultra-subagent-model`.
+In a new Codex chat, try “Use Ultra to review the latest changes in this project.” When prompted, choose Astra Max, inherit the parent model, or skip subagents. Your choice applies to this task. You can also invoke the skill explicitly with `$codex-ultra-subagent-model`.
 
 ## 安装到 Google Antigravity / Install in Google Antigravity
 
@@ -107,9 +118,9 @@ In a new Codex chat, try “Use Ultra to review the latest changes in this proje
 
 Install and authenticate OpenAI Codex CLI first. Check `codex --version` and `codex login status`; the wrappers also accept an explicit executable path.
 
-将本仓库中的整个 `codex-cli` 文件夹复制到全局技能目录，使技能入口位于 `~/.gemini/config/skills/codex-cli/SKILL.md`。
+将本仓库 `antigravity/` 下的整个 `codex-cli` 文件夹复制到全局技能目录，使技能入口位于 `~/.gemini/config/skills/codex-cli/SKILL.md`。
 
-Copy the entire `codex-cli` folder into the global skills directory so the entry point is `~/.gemini/config/skills/codex-cli/SKILL.md`.
+Copy the entire `antigravity/codex-cli` folder into the global skills directory so the entry point is `~/.gemini/config/skills/codex-cli/SKILL.md`.
 
 - **macOS / Linux:** `~/.gemini/config/skills/codex-cli/`
 - **Windows:** `%USERPROFILE%\.gemini\config\skills\codex-cli\`（PowerShell 中为 / in PowerShell: `$env:USERPROFILE\.gemini\config\skills\codex-cli`）
@@ -120,13 +131,13 @@ Copy the entire `codex-cli` folder into the global skills directory so the entry
 # Windows PowerShell
 $skillsDir = Join-Path $env:USERPROFILE '.gemini\config\skills'
 New-Item -ItemType Directory -Force -Path $skillsDir | Out-Null
-Copy-Item -LiteralPath '.\codex-cli' -Destination $skillsDir -Recurse
+Copy-Item -LiteralPath '.\antigravity\codex-cli' -Destination $skillsDir -Recurse
 ```
 
 ```bash
 # macOS / Linux
 mkdir -p ~/.gemini/config/skills
-cp -R ./codex-cli ~/.gemini/config/skills/
+cp -R ./antigravity/codex-cli ~/.gemini/config/skills/
 ```
 
 ## 使用方式 / Usage
@@ -149,9 +160,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\co
 bash ~/.gemini/config/skills/codex-cli/scripts/invoke_codex.sh --mode doctor
 ```
 
-Windows 支持 `Doctor`、`Exec`、`Illustrate`、`Review`、`Interactive`；Bash 支持 `doctor`、`exec`、`illustrate`、`review`，需要 Bash 4 或更新版本。绘图任务还需在目标环境中准备相应的 Python 库（如 Pillow、matplotlib、numpy）。详细参数和示例见 [技能说明](./codex-cli/SKILL.md)。
+Windows 支持 `Doctor`、`Exec`、`Illustrate`、`Review`、`Interactive`；Bash 支持 `doctor`、`exec`、`illustrate`、`review`，需要 Bash 4 或更新版本。绘图任务还需在目标环境中准备相应的 Python 库（如 Pillow、matplotlib、numpy）。详细参数和示例见 [技能说明](./antigravity/codex-cli/SKILL.md)。
 
-Windows modes: `Doctor`, `Exec`, `Illustrate`, `Review`, and `Interactive`. Bash modes: `doctor`, `exec`, `illustrate`, and `review`, requiring Bash 4 or newer. Figure generation also needs the relevant Python libraries (such as Pillow, matplotlib, and numpy) in the target environment. See the [skill instructions](./codex-cli/SKILL.md) for parameters and examples.
+Windows modes: `Doctor`, `Exec`, `Illustrate`, `Review`, and `Interactive`. Bash modes: `doctor`, `exec`, `illustrate`, and `review`, requiring Bash 4 or newer. Figure generation also needs the relevant Python libraries (such as Pillow, matplotlib, and numpy) in the target environment. See the [skill instructions](./antigravity/codex-cli/SKILL.md) for parameters and examples.
 
 ## 一键同步到 GitHub / One-click GitHub sync
 

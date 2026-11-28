@@ -34,14 +34,14 @@ codex-cli/
 
 ### Option 1: Global Antigravity Skill (All Workspaces)
 
-Copy `codex-cli/` into your global Antigravity config skills directory:
+Copy `antigravity/codex-cli/` from the repository root into your global Antigravity config skills directory:
 
 - **Windows**: `%USERPROFILE%\.gemini\config\skills\codex-cli\`
 - **macOS / Linux**: `~/.gemini/config/skills/codex-cli/`
 
 ### Option 2: Workspace-Specific Skill
 
-Copy `codex-cli/` into `<your-repo>/.agents/skills/codex-cli/`.
+Copy `antigravity/codex-cli/` from the repository root into `<your-repo>/.agents/skills/`.
 
 ---
 
