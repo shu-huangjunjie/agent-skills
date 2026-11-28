@@ -9,6 +9,7 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 | 技能 / Skill | 功能 / Description |
 | --- | --- |
 | [codex-cli](./codex-cli/SKILL.md) | 从 Google Antigravity 等 Agent 工作流调用本地 OpenAI Codex CLI，完成科学与技术绘图、Python 脚本任务、非交互任务、代码审查和环境检查；Windows 脚本另支持交互终端。 / Invoke local OpenAI Codex CLI from Google Antigravity or other agent workflows for scientific figures, Python scripting, headless tasks, code review, and environment checks; the Windows wrapper also supports interactive terminals. |
+| [antigravity-cli](./antigravity-cli/SKILL.md) | 从 Codex 调用 Antigravity CLI，确认账号和模型后执行前端任务。附带的 Windows 脚本需要 PowerShell 7 和 `agy.exe`。 / Run frontend tasks from Codex with Antigravity CLI after confirming the account and model. The Windows helper requires PowerShell 7 and `agy.exe`. |
 | [ultra-subagent-model](./ultra-subagent-model/SKILL.md) | 在新的 Ultra 任务开始时选择子代理的模型与推理强度，同一任务只问一次。 / Choose the subagent model and reasoning effort once per Ultra task in Codex. |
 
 ## 目录结构 / Directory structure
@@ -19,6 +20,10 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 ├── README.md
 ├── sync-skills.cmd                 # 双击同步 / Double-click to sync
 ├── Sync-Skills.ps1                 # 检查、提交、推送 / Check, commit, push
+├── antigravity-cli/
+│   ├── SKILL.md
+│   └── scripts/
+│       └── Invoke-Antigravity.ps1
 ├── ultra-subagent-model/
 │   └── SKILL.md                    # 子代理模型选择 / Subagent model selection
 └── codex-cli/
