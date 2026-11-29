@@ -53,6 +53,14 @@ My collection of reusable AI Agent skills, including instructions, scripts, and 
 
 The Codex skills use vertical inline forms via `visualize`. Google Antigravity uses its native inline artifact and a copy-to-chat reply. Each skill folder includes its own form resources. A text-only session accepts the same choices in one reply.
 
+下载[四种选单的交互预览](./examples/skill-options-preview.html)，用浏览器打开。从顶部菜单切换生图、子代理、Antigravity CLI 账号与模型、Codex CLI 运行参数。预览结果直接显示在表单下方；账号与模型切换流程使用示例数据。
+
+Download the HTML preview and open it in a browser to try all four forms. Selections are displayed locally.
+
+要在其他 Codex 任务沿用相同交互，可将下面的约定加入个人 `AGENTS.md`。
+
+> 需要我从多个参数或方案中选择时，默认在聊天中用 `visualize:visualize` 显示中文纵向表单。先选类别，再显示该类别适用的参数；有大小或强弱之分的档位由低到高排列。同一阶段一次提交，已经指定的值直接沿用。后续选项依赖上一步结果时，再分阶段展示。预填和切换属于草稿，收到我的提交后再执行。聊天无法显示表单时，一条消息列出同等选项，接受一行回复。
+
 ### 安装生图选单 / Install the image picker
 
 ```text
